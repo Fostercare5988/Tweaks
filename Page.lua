@@ -15,6 +15,8 @@ local PAGE = {
     { "minimapSquare", "Square minimap", "A square minimap with a thin border." },
     { "minimapClock", "Clock", "A 24-hour clock under the minimap. Hover it for server time." },
     { "minimapTidy", "Tidy minimap", "No calendar, top border or zoom buttons; the mouse wheel zooms." },
+    { "minimap", "Minimap button", "A button on the minimap: click it for timestamps, the minimap's look, the clock "
+        .. "and Auto Stance; right-click it for this page." },
     "World map",
     { "mapScale", "Map window size", "The size of the windowed world map. Ctrl+wheel on the map changes it too.",
         FT.MAP_MIN, FT.MAP_MAX },
@@ -49,7 +51,9 @@ SettingsRegistrar:AddRegistrant(function()
     Settings.RegisterAddOnCategory(category)
 end)
 
-SLASH_TWEAKS1 = "/ft"
-SlashCmdList.TWEAKS = function()
+function FT.OpenPage()
     if category then Settings.OpenToCategory(category:GetID()) end
 end
+
+SLASH_TWEAKS1 = "/ft"
+SlashCmdList.TWEAKS = FT.OpenPage

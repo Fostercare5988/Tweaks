@@ -23,6 +23,8 @@ merchant, chat, the minimap, the world map and stances.
 
 Every feature has a switch on its page in AddOn Options; `/ft` opens it.
 
+The wrench on the minimap: **click** to switch timestamps, the square minimap, the clock, the tidy minimap and Auto Stance; **right-click** for the settings; **drag** to move it. The settings can hide it.
+
 ## Requirements
 
 WoW 1.12.1 (build 5875) with **[ClassicAPI](https://github.com/brues-code/ClassicAPI)** loaded.

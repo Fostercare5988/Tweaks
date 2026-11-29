@@ -2,7 +2,8 @@
 ## Title: |cffff9e38Tweaks|r |cffffd6a8[Fostercare5988]|r
 ## Notes: Sell prices, item compare and borders, Sell Junk, chat, minimap, world map and Auto Stance
 ## Author: Fostercare5988
-## Version: 1.2.0
+## Version: 1.3.0
+## IconTexture: Interface\AddOns\Tweaks\media\Tweaks-Icon
 ## OptionalDeps: AtlasLoot
 ## SavedVariablesPerCharacter: TweaksDB
 ## LoadSavedVariablesFirst: 1
@@ -11,4 +12,5 @@ Items.lua
 Chat.lua
 Map.lua
 Stance.lua
+Minimap.lua
 Page.lua
