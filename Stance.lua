@@ -1,6 +1,5 @@
 -- Auto Stance: a spell that needs another stance or form switches to it.
 local _, FT = ...
-if not FT.apply then return end
 local db = TweaksDB
 
 local _, class = UnitClass("player")

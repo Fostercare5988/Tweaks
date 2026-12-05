@@ -1,6 +1,5 @@
 -- The Tweaks page in ClassicAPI's Settings window (AddOn Options, or /ft).
 local _, FT = ...
-if not FT.apply then return end -- no ClassicAPI: Core.lua said so
 
 local db = TweaksDB
 local category

@@ -2,7 +2,6 @@
 -- the last lines back after a reload, timestamps. Names in class colours are
 -- ClassicAPI's (Social page); shamans are blue in the client's own colours.
 local _, FT = ...
-if not FT.apply then return end
 local db = TweaksDB
 local find, gsub, match, sub = string.find, string.gsub, string.match, string.sub
 

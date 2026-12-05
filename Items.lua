@@ -1,7 +1,6 @@
 -- Items: sell prices on tooltips, Shift to compare with what you wear, quality
 -- borders on the character and inspect slots, and a Sell Junk button at merchants.
 local _, FT = ...
-if not FT.apply then return end -- no ClassicAPI: Core.lua said so
 
 -- Sell prices -----------------------------------------------------------------
 

@@ -3,7 +3,6 @@
 -- page; drag: round the minimap, the angle saved. AutoLazy's tray takes it in like
 -- any other minimap button.
 local _, FT = ...
-if not FT.apply then return end -- no ClassicAPI: Core.lua said so
 local db = TweaksDB
 local RADIUS = 80 -- UNVERIFIED with a square minimap (this addon's own): there the tray holds it
 

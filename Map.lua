@@ -1,7 +1,6 @@
 -- The minimap (size, square, a 24-hour clock, no clutter, each piece placed by
 -- Ctrl+Shift drag) and the world map (window size, coordinates, group colours).
 local _, FT = ...
-if not FT.apply then return end
 local db = TweaksDB
 
 -- Minimap ---------------------------------------------------------------------
