@@ -22,7 +22,7 @@ local stance = CreateFrame("Frame")
 stance:SetScript("OnEvent", function()
     local forms = Needed(arg1)
     if not forms then return end
-    for i = 1, GetNumShapeshiftForms() do
+    for i = 1, GetNumShapeshiftForms() do -- vanillaforge-ignore: shapeshift-form-loop (the form a failed cast needs)
         local _, name, active, castable = GetShapeshiftFormInfo(i)
         if not active and castable and string.find(forms, ", " .. name .. ",", 1, true) then
             return CastShapeshiftForm(i)

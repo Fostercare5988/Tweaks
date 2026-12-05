@@ -67,7 +67,7 @@ function SetItemRef(link, text, button)
     end
     local name = IsShiftKeyDown() and ChatFrameEditBox:IsVisible() and match(link, "^player:([^:]+)")
     if name then
-        ChatFrameEditBox:Insert("|cffffffff|Hplayer:" .. name .. "|h[" .. name .. "]|h|r")
+        ChatFrameEditBox:Insert("|cffffffff|Hplayer:" .. name .. "|h[" .. name .. "]|h|r") -- vanillaforge-ignore: chat-class-colour-by-hand (a shift-clicked name)
         return
     end
     return stockRef(link, text, button)
