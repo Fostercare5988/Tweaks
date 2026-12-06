@@ -1,5 +1,5 @@
 -- Tweaks: tooltips, merchant, chat, minimap, world map and Auto Stance.
--- Doc headings are ClassicAPI's docs/API.md; "FrameXML" is the client's own code.
+-- Doc headings are ClassicAPI's docs/api; "FrameXML" is the client's own code.
 if not CLASSIC_API_VERSION then error("Tweaks needs ClassicAPI.", 0) end
 
 local _, FT = ...
