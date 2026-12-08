@@ -20,8 +20,11 @@ merchant, chat, the minimap, the world map and stances.
   cursor's coordinates, group members in class colours.
 - **Auto Stance** (warriors and druids): a spell that needs another stance or
   form switches to it.
+- **Memory clean-up at loading screens:** the game frees the memory addons no
+  longer use while a loading screen shows, so the clean-up (a short freeze)
+  comes less often in play.
 
-Every feature has a switch on its page in AddOn Options; `/ft` opens it.
+Every other feature has a switch on its page in AddOn Options; `/ft` opens it.
 
 The wrench on the minimap: **click** to switch timestamps, the square minimap, the clock, the tidy minimap and Auto Stance; **right-click** for the settings; **drag** to move it. The settings can hide it.
 

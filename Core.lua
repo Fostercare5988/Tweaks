@@ -95,6 +95,16 @@ FT.OnModifiers(function(shift, ctrl)
     end
 end)
 
+-- A full collection as the loading screen comes up (### collectgarbage(opt [, arg])):
+-- the stay's garbage goes there, unseen, so the next zone's burst does not start
+-- one in play. /lag 2026-12-08: a collection frees about 7 MB of a 37 MB heap in
+-- 35 to 75 ms, and two came right after a zone change (167 and 236 ms, no addon
+-- code running). UNVERIFIED: that the client does not collect during a load
+-- already; /lag's collections after zone changes tell.
+local leaving = CreateFrame("Frame")
+leaving:RegisterEvent("PLAYER_LEAVING_WORLD")
+leaving:SetScript("OnEvent", function() collectgarbage("collect") end)
+
 -- `fn` runs once the client's load-on-demand addon `name` is loaded.
 local waiting, loader = {}, CreateFrame("Frame")
 loader:SetScript("OnEvent", function()

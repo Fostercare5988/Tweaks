@@ -139,7 +139,8 @@ local function Coordinates(label, x, y)
     if x then x, y = math.floor(x * 1000 + 0.5) / 10, math.floor(y * 1000 + 0.5) / 10 else y = nil end
     if label.set and label.x == x and label.y == y then return end
     label.set, label.x, label.y = true, x, y
-    label:SetText(x and string.format("%s%.1f / %.1f", label.title, x, y) or label.title .. "N/A")
+    -- The engine fills the text: no Lua string per move (### fontstring:SetFormattedText).
+    if x then label:SetFormattedText("%s%.1f / %.1f", label.title, x, y) else label:SetFormattedText("%sN/A", label.title) end
 end
 
 -- Group members as dots in their class colours, on the world map and the
