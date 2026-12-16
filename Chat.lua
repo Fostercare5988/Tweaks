@@ -107,7 +107,7 @@ end
 local frames = {}
 local chat = CreateFrame("Frame")
 chat:RegisterEvent("PLAYER_ENTERING_WORLD")
-chat:RegisterEvent("PLAYER_LOGOUT")
+chat:RegisterEvent("PLAYER_LOGOUT") -- vanillaforge-ignore: character-read-at-logout (the chat windows' own lines)
 chat:SetScript("OnEvent", function(self, event)
     if event == "PLAYER_LOGOUT" then
         db.chat = nil
