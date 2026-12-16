@@ -9,9 +9,10 @@ if class ~= "WARRIOR" and class ~= "DRUID" then return end -- no row on the page
 local NEEDS = "^" .. string.gsub(string.gsub(SPELL_FAILED_ONLY_SHAPESHIFT, "([%(%)%.%+%-%*%?%[%]%^%$])", "%%%1"),
     "%%s", "(.+)") .. "$"
 
--- GAP: a structured result that names the stance or form a spell needs
--- (ClassicAPI's autoUnshift leaves a form, but "Must be in ..." still fails:
--- ### Stand, dismount and form settings). Until then, the error's text.
+-- The error's text names the forms: the client is English only. NamPower's
+-- SPELL_FAILED_SELF and the spell's `stances` (DBC_FIELDS.md) would name them too, in
+-- more code and with a second DLL. ClassicAPI's autoUnshift only leaves a form
+-- (### Stand, dismount and form settings).
 local function Needed(message)
     local forms = type(message) == "string" and string.match(message, NEEDS)
     return forms and ", " .. forms .. ","
