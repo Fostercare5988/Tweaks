@@ -130,8 +130,7 @@ end)
 local inspected, arrived = {}, CreateFrame("Frame")
 local function InspectBorder(button)
     inspected[button] = true
-    local link = GetInventoryItemLink(InspectFrame.unit, button:GetID())
-    local id = link and tonumber(string.match(link, "item:(%d+)"))
+    local id = GetInventoryItemID(InspectFrame.unit, button:GetID())
     Border(button, id and C_Item.GetItemQualityByID(id))
 end
 arrived:SetScript("OnEvent", function() for button in pairs(inspected) do InspectBorder(button) end end)
