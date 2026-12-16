@@ -88,8 +88,8 @@ end)
 
 -- Quality borders -------------------------------------------------------------
 
--- Character and inspect slots. Bags and bank have none here: Bagnon draws
--- its own, in the windows it puts in place of the game's.
+-- Character and inspect slots. Bags and bank have none here: the Bags addon
+-- draws its own, in the windows it puts in place of the game's.
 local EDGE = { edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", tile = true, tileSize = 8, edgeSize = 16 }
 
 -- A border in the item's quality colour, grey for an empty slot. Written only

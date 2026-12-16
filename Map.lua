@@ -5,7 +5,7 @@ local db = TweaksDB
 
 -- Minimap ---------------------------------------------------------------------
 
--- The clock. AutoLazy's tray leaves a frame of this name alone.
+-- The clock: a plain frame, and AutoLazy's tray takes only buttons.
 local clock = CreateFrame("Frame", "MinimapClock", Minimap)
 clock:SetSize(50, 23)
 clock:SetFrameLevel(64)
