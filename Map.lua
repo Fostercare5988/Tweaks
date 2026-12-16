@@ -12,8 +12,8 @@ clock:SetFrameLevel(64)
 clock:EnableMouse(true)
 local clockText = clock:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 clockText:SetAllPoints(clock)
-clock:SetScript("OnEnter", function()
-    GameTooltip:SetOwner(this, "ANCHOR_BOTTOMLEFT")
+clock:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_BOTTOMLEFT")
     GameTooltip:AddLine("Clock")
     GameTooltip:AddDoubleLine("Local time", date("%H:%M"), 1, 1, 1, 1, 1, 1)
     GameTooltip:AddDoubleLine("Server time", string.format("%02d:%02d", GetGameTime()), 1, 1, 1, 1, 1, 1)
@@ -69,9 +69,9 @@ end
 -- The calendar button, the top border, the toggle and the zoom buttons go; the
 -- mouse wheel zooms.
 local CLUTTER = { GameTimeFrame, MinimapBorderTop, MinimapToggleButton, MinimapZoomIn, MinimapZoomOut }
-GameTimeFrame:HookScript("OnShow", function() if db.minimapTidy then this:Hide() end end)
-Minimap:SetScript("OnMouseWheel", function()
-    if arg1 > 0 then Minimap_ZoomIn() else Minimap_ZoomOut() end
+GameTimeFrame:HookScript("OnShow", function(self) if db.minimapTidy then self:Hide() end end)
+Minimap:SetScript("OnMouseWheel", function(_, delta)
+    if delta > 0 then Minimap_ZoomIn() else Minimap_ZoomOut() end
 end)
 function FT.apply.minimapTidy()
     for _, piece in ipairs(CLUTTER) do piece:SetShown(not db.minimapTidy) end
@@ -117,9 +117,9 @@ end
 hooksecurefunc("WorldMapFrame_Minimize", FT.apply.mapScale)
 hooksecurefunc("WorldMapFrame_Maximize", FT.apply.mapScale)
 WorldMapFrame:EnableMouseWheel(true)
-WorldMapFrame:HookScript("OnMouseWheel", function()
+WorldMapFrame:HookScript("OnMouseWheel", function(_, delta)
     if WORLDMAP_WINDOWED ~= 1 or not IsControlKeyDown() then return end
-    db.mapScale = math.max(FT.MAP_MIN, math.min(FT.MAP_MAX, math.floor((db.mapScale + arg1 * 0.05) * 20 + 0.5) / 20))
+    db.mapScale = math.max(FT.MAP_MIN, math.min(FT.MAP_MAX, math.floor((db.mapScale + delta * 0.05) * 20 + 0.5) / 20))
     FT.apply.mapScale()
     if FT.mapSetting then FT.mapSetting:NotifyUpdate() end
 end)

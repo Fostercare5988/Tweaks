@@ -48,12 +48,12 @@ StaticPopupDialogs.TWEAKS_URL = {
     button1 = CLOSE,
     hasEditBox = 1, hasWideEditBox = 1, timeout = 0, whileDead = 1, hideOnEscape = 1,
     OnShow = function(address)
-        local box = _G[this:GetName() .. "WideEditBox"]
+        local box = _G[this:GetName() .. "WideEditBox"] -- vanillaforge-ignore: this-global (StaticPopup passes only data)
         box:SetText(address)
         box:SetFocus()
         box:HighlightText()
     end,
-    EditBoxOnEscapePressed = function() this:GetParent():Hide() end,
+    EditBoxOnEscapePressed = function() this:GetParent():Hide() end, -- vanillaforge-ignore: this-global (StaticPopup passes only data)
 }
 
 -- An address opens the copy box; Shift-click on a name with the chat box open
@@ -108,7 +108,7 @@ local frames = {}
 local chat = CreateFrame("Frame")
 chat:RegisterEvent("PLAYER_ENTERING_WORLD")
 chat:RegisterEvent("PLAYER_LOGOUT")
-chat:SetScript("OnEvent", function()
+chat:SetScript("OnEvent", function(self, event)
     if event == "PLAYER_LOGOUT" then
         db.chat = nil
         if not db.history then return end
@@ -123,7 +123,7 @@ chat:SetScript("OnEvent", function()
         end
         return
     end
-    this:UnregisterEvent("PLAYER_ENTERING_WORLD")
+    self:UnregisterEvent("PLAYER_ENTERING_WORLD")
     for i = 1, NUM_CHAT_WINDOWS do
         local frame = _G["ChatFrame" .. i]
         if not CombatLog(frame) then

@@ -18,8 +18,8 @@ local function Needed(message)
 end
 
 local stance = CreateFrame("Frame")
-stance:SetScript("OnEvent", function()
-    local forms = Needed(arg1)
+stance:SetScript("OnEvent", function(_, _, message)
+    local forms = Needed(message)
     if not forms then return end
     for i = 1, GetNumShapeshiftForms() do -- vanillaforge-ignore: shapeshift-form-loop (the form a failed cast needs)
         local _, name, active, castable = GetShapeshiftFormInfo(i)

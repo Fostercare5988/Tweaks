@@ -72,8 +72,8 @@ function FT.Movable(frame, key, label, rule, home)
     text:SetPoint("CENTER", handle)
     text:SetText(label)
     handle.frame, handle.key, handle.rule = frame, key, rule
-    handle:SetScript("OnMouseDown", function() this.moving = true; this.frame:StartMoving() end)
-    handle:SetScript("OnMouseUp", function() Stop(this) end)
+    handle:SetScript("OnMouseDown", function(self) self.moving = true; self.frame:StartMoving() end)
+    handle:SetScript("OnMouseUp", function(self) Stop(self) end)
     handles[#handles + 1] = handle
     return handle
 end
@@ -107,10 +107,10 @@ leaving:SetScript("OnEvent", function() collectgarbage("collect") end)
 
 -- `fn` runs once the client's load-on-demand addon `name` is loaded.
 local waiting, loader = {}, CreateFrame("Frame")
-loader:SetScript("OnEvent", function()
-    local fn = waiting[arg1]
-    if fn then waiting[arg1] = nil; fn() end
-    if not next(waiting) then this:UnregisterEvent("ADDON_LOADED") end
+loader:SetScript("OnEvent", function(self, _, addon)
+    local fn = waiting[addon]
+    if fn then waiting[addon] = nil; fn() end
+    if not next(waiting) then self:UnregisterEvent("ADDON_LOADED") end
 end)
 function FT.WhenLoaded(name, fn)
     if C_AddOns.IsAddOnLoaded(name) then return fn() end

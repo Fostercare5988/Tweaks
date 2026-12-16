@@ -5,17 +5,17 @@ local _, FT = ...
 -- Sell prices -----------------------------------------------------------------
 
 -- OnTooltipSetItem fires for every item a tooltip shows (### OnTooltipSet*
--- scripts); its arg1 is the item's GUID where there is one (bags, bank, worn,
+-- scripts); its argument is the item's GUID where there is one (bags, bank, worn,
 -- trade), and that gives the stack (### C_Item.GetStackCount). At a merchant the
 -- game prices your own items itself.
-local function Price()
-    this.ftPrice = nil
-    if arg1 and MerchantFrame:IsShown() then return end
-    local _, _, id = this:GetItem()
+local function Price(self, guid)
+    self.ftPrice = nil
+    if guid and MerchantFrame:IsShown() then return end
+    local _, _, id = self:GetItem()
     local price = id and C_Item.GetItemSellPriceByID(id)
     if not price or price <= 0 then return end
-    this.ftPrice = price
-    SetTooltipMoney(this, price * (arg1 and math.max(C_Item.GetStackCount(arg1), 1) or 1))
+    self.ftPrice = price
+    SetTooltipMoney(self, price * (guid and math.max(C_Item.GetStackCount(guid), 1) or 1))
 end
 
 -- Loot, rolls, mail, quests, the trade partner and auctions have no GUID: the
@@ -62,11 +62,11 @@ local function Want(tip)
     end
 end
 
-local function Forget() if wanted == this then wanted = nil end; HideCompare() end
+local function Forget(self) if wanted == self then wanted = nil end; HideCompare() end
 
 for i, tip in ipairs(tips) do
     if i <= 2 then tip:HookScript("OnTooltipSetItem", Price) end -- AtlasLoot's show no price
-    tip:HookScript("OnTooltipSetItem", function() Want(this) end)
+    tip:HookScript("OnTooltipSetItem", Want)
     tip:HookScript("OnHide", Forget)
 end
 ShoppingTooltip1:SetClampedToScreen(true)
@@ -118,7 +118,7 @@ local stale = {}
 local function Worn(button) Border(button, GetInventoryItemQuality("player", button:GetID())) end
 hooksecurefunc("PaperDollItemSlotButton_Update", function(cooldownOnly)
     if cooldownOnly then return end
-    if PaperDollFrame:IsVisible() then Worn(this) else stale[this] = true end
+    if PaperDollFrame:IsVisible() then Worn(this) else stale[this] = true end -- vanillaforge-ignore: this-global (the hooked stock function's own)
 end)
 PaperDollFrame:HookScript("OnShow", function()
     for button in pairs(stale) do Worn(button) end
@@ -151,8 +151,8 @@ junk:SetNormalTexture("Interface\\Icons\\Spell_Shadow_SacrificialShield")
 junk:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square")
 junk:Hide()
 junk:SetScript("OnClick", function() C_MerchantFrame.SellAllJunkItems() end)
-junk:SetScript("OnEnter", function()
-    GameTooltip:SetOwner(this, "ANCHOR_RIGHT")
+junk:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
     GameTooltip:SetText("Sell " .. C_MerchantFrame.GetNumJunkItems() .. " grey items")
 end)
 junk:SetScript("OnLeave", function() GameTooltip:Hide() end)
