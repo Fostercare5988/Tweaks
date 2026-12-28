@@ -119,7 +119,7 @@ hooksecurefunc("WorldMapFrame_Maximize", FT.apply.mapScale)
 WorldMapFrame:EnableMouseWheel(true)
 WorldMapFrame:HookScript("OnMouseWheel", function(_, delta)
     if WORLDMAP_WINDOWED ~= 1 or not IsControlKeyDown() then return end
-    db.mapScale = math.max(FT.MAP_MIN, math.min(FT.MAP_MAX, math.floor((db.mapScale + delta * 0.05) * 20 + 0.5) / 20))
+    db.mapScale = math.clamp(math.round((db.mapScale + delta * 0.05) * 20) / 20, FT.MAP_MIN, FT.MAP_MAX)
     FT.apply.mapScale()
     if FT.mapSetting then FT.mapSetting:NotifyUpdate() end
 end)
@@ -136,7 +136,7 @@ end
 local cursorLabel, playerLabel = Label("BOTTOMLEFT", 3, "Cursor"), Label("BOTTOMRIGHT", -3, "Player")
 local function Coordinates(label, x, y)
     if x == 0 and y == 0 then x = nil end -- not on the shown map
-    if x then x, y = math.floor(x * 1000 + 0.5) / 10, math.floor(y * 1000 + 0.5) / 10 else y = nil end
+    if x then x, y = math.round(x * 100, 1), math.round(y * 100, 1) else y = nil end
     if label.set and label.x == x and label.y == y then return end
     label.set, label.x, label.y = true, x, y
     -- The engine fills the text: no Lua string per move (### fontstring:SetFormattedText).
